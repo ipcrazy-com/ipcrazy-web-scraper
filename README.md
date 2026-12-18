@@ -44,6 +44,24 @@
 
 ---
 
+## Live 30-Second Walkthrough (Real Example: Scraping a Top-50 Ranking List)
+
+See how **CrazyScraper** extracts a real 50-row infinite-scroll leaderboard ([`autohome.com.cn/rank/1`](https://www.autohome.com.cn/rank/1)) in **5 clicks — zero code**:
+
+<p align="center">
+  <img src="store-assets/demo-autohome.gif" alt="CrazyScraper 5-Step Live Walkthrough on Autohome Car Sales Ranking" width="100%" />
+</p>
+
+1. **Open the target page & launch Side Panel**: Navigate to any public list/ranking page (e.g. `https://www.autohome.com.cn/rank/1`) and click the **CrazyScraper** icon in your Chrome toolbar.
+2. **1-Click `✦ Auto-Detect`**: CrazyScraper highlights all 50 repeating ranking cards (`Row #1`…`Row #50`) with dashed blue borders.
+3. **Point-and-Click Fields (`＋ Pick Field`)**: Click any element on the page (such as model name `星愿` and monthly sales `58527`) to add columns visually — press `Esc` anytime to cancel.
+4. **Pick Pagination & Run (`▶ Start Extraction`)**: Choose **Infinite Scroll** (or Click Next / URL Pattern), optionally enable **Proxy Rotation every N pages**, and extract all rows into the live preview table.
+5. **1-Click Export (`⬇ CSV` / `⬇ JSON` / `📋 Copy TSV`)**: Download Excel-ready UTF-8 BOM CSV (`autohome-sales-rank.csv`) with zero garbled CJK characters.
+
+> **Try this exact example immediately**: Import [`store-assets/autohome-rank-recipe.json`](store-assets/autohome-rank-recipe.json) in the **Recipes** tab to reproduce the exact 50-car scrape above.
+
+---
+
 ## Why CrazyScraper?
 
 Most free browser scrapers have **no built-in proxy manager** — every multi-page scrape hits the target site from your own office or home IP until you get throttled, or locks basic proxy routing behind expensive monthly cloud plans.

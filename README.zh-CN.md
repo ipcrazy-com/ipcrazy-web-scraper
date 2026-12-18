@@ -44,6 +44,24 @@
 
 ---
 
+## 30 秒真实操作录屏演示（实战案例：一键爬取汽车之家销量榜）
+
+以真实页面 [`https://www.autohome.com.cn/rank/1`](https://www.autohome.com.cn/rank/1)（无限滚动 50 条车系月销榜）为例，**5 步零代码完成全流程采集与导出**：
+
+<p align="center">
+  <img src="store-assets/demo-autohome.gif" alt="CrazyScraper 爬取汽车之家销量榜 5 步实操演示" width="100%" />
+</p>
+
+1. **打开目标榜单 & 唤出侧边栏**：浏览器打开 `https://www.autohome.com.cn/rank/1`，点击右上角 **CrazyScraper** 图标展开右侧面板。
+2. **点击「`✦ Auto-Detect` 自动探测」**：页面 50 条车系榜单瞬间亮起蓝色虚线锁定框与 `Row #1`~`Row #50` 角标。
+3. **点选所需字段（「`＋ Pick Field`」）**：鼠标在网页上依次轻点「星愿」（添加 `model` 车型列）和「58527」（添加 `sales` 销量列），右侧实时生成结构化字段列表（按 `Esc` 随时退出点选）。
+4. **选翻页模式并开始采集（「`▶ Start Extraction`」）**：榜单属于下拉加载，选 `Infinite Scroll` 无限滚动（大批量采集可在 `Proxy` 页开启内置代理每 N 页自动换 IP），秒级抓出 50 条真实榜单并在侧边栏实时预览。
+5. **一键导出表格（「`⬇ CSV`」/「`📋 Copy TSV`」）**：导出带 UTF-8 BOM 的 `autohome-sales-rank.csv`，Excel 双击打开中文零乱码，或一键复制直接粘贴到飞书表格 / Google Sheets。
+
+> **懒人一键复现**：直接在插件的 **Recipes（规则）** 标签页导入现成模板 [`store-assets/autohome-rank-recipe.json`](store-assets/autohome-rank-recipe.json)，打开汽车之家销量榜点一下即可开爬。
+
+---
+
 ## 为什么选择 CrazyScraper？
 
 传统免费浏览器爬虫插件大多**没有内置代理管理能力**，跑多页任务时只能反复消耗本机 IP，稍不留神就触发限流；而想用代理轮换，往往又被绑定昂贵的云端月费订阅。
