@@ -1,0 +1,14 @@
+{
+  "name": "ipcrazy-web-scraper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IPCrazy Web Scraper — Free Manifest V3 Chrome Side Panel web scraper with auto list detection, point-and-click selectors, pagination, CSV/JSON export, and built-in HTTP(S)/SOCKS5 proxy rotation.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:zip": "node scripts/build-zip.mjs",
+    "render:assets": "node scripts/render-store-assets.mjs",
+    "publish:cws": "node scripts/publish-cws.mjs"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "IPCrazy Web Scraper — ノーコード収集＆プロキシ内蔵"
+  },
+  "extDescription": {
+    "message": "Chrome サイドパネルで使える無料ビジュアル Web スクレイパー。表・リスト自動検出、ページ送り、CSV/JSON 出力、HTTP(S)/SOCKS5 プロキシ自動切替に対応。"
+  }
+}

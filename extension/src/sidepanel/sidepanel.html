@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IPCrazy Web Scraper</title>
+  <link rel="stylesheet" href="./sidepanel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../../icons/icon32.png" alt="IPCrazy" width="24" height="24" class="brand-icon" />
+      <div class="brand-copy">
+        <strong>IPCrazy Web Scraper</strong>
+        <span data-i18n="brandSub">No-Code Scraper + Proxy</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="proxyPill" class="pill pill-direct" title="Proxy Status">
+        <span class="dot"></span>
+        <span id="proxyPillText" data-i18n="directBadge">Direct</span>
+      </button>
+      <button type="button" id="langBtn" class="icon-btn" title="Switch Language">中文</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="extract" role="tab" aria-selected="true" data-i18n="tabExtract">Extract</button>
+    <button type="button" class="tab" data-tab="proxy" role="tab" aria-selected="false" data-i18n="tabProxy">Proxy</button>
+    <button type="button" class="tab" data-tab="recipes" role="tab" aria-selected="false" data-i18n="tabRecipes">Recipes</button>
+  </nav>
+
+  <main class="main">
+    <!-- TAB 1: EXTRACT -->
+    <section id="panel-extract" class="panel active">
+      <div id="blockedBanner" class="banner-warn hidden">
+        <strong data-i18n="blockedTitle">Verification Detected — Paused</strong>
+        <p data-i18n="blockedBody">Target page asked for human verification. Solve it manually in the tab or rotate proxy IP in the Proxy tab, then click Resume.</p>
+      </div>
+
+      <div class="card">
+        <div class="action-grid">
+          <button type="button" id="detectBtn" class="btn btn-primary" data-i18n="detectBtn">Auto-Detect List</button>
+          <button type="button" id="pickFieldBtn" class="btn btn-secondary" data-i18n="pickFieldBtn">+ Pick Element</button>
+        </div>
+
+        <div id="candidateBar" class="candidate-bar hidden">
+          <span id="candidateLabel">Table (12 rows)</span>
+          <button type="button" id="nextCandidateBtn" class="btn btn-xs" data-i18n="nextCandidate">Switch List</button>
+        </div>
+
+        <label class="field-group">
+          <span class="label" data-i18n="rowSelectorLabel">Row / Item Container (CSS)</span>
+          <div class="inline-input">
+            <input type="text" id="rowSelectorInput" class="input mono" placeholder="e.g. table tbody tr, .product-card" />
+            <button type="button" id="highlightBtn" class="btn btn-xs" title="Highlight matching rows">HL</button>
+          </div>
+        </label>
+
+        <div class="section-head">
+          <span class="label" data-i18n="fieldsTitle">Extracted Columns</span>
+          <button type="button" id="addFieldManualBtn" class="link-btn" data-i18n="addFieldManual">+ Add Column</button>
+        </div>
+        <div id="fieldsList" class="fields-list"></div>
+        <p id="noFieldsHint" class="muted-hint" data-i18n="noFieldsHint">Click "Auto-Detect List" or "+ Pick Element" to select data on this page.</p>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <span class="label" data-i18n="crawlModeTitle">Pagination &amp; Crawl</span>
+          <button type="button" id="saveRecipeBtn" class="link-btn" data-i18n="saveRecipeBtn">Save Recipe</button>
+        </div>
+
+        <select id="crawlModeSelect" class="input">
+          <option value="single" data-i18n="modeSingle">Current Page Only</option>
+          <option value="next_button" data-i18n="modeNext">Click "Next" Button</option>
+          <option value="infinite_scroll" data-i18n="modeScroll">Infinite Scroll</option>
+          <option value="url_pattern" data-i18n="modeUrlPattern">URL Pattern (?page={1..N})</option>
+        </select>
+
+        <div id="nextSelectorGroup" class="field-group hidden">
+          <span class="label" data-i18n="nextSelectorLabel">Next Button CSS Selector</span>
+          <div class="inline-input">
+            <input type="text" id="nextSelectorInput" class="input mono" placeholder='a[rel="next"], .pagination-next' />
+            <button type="button" id="pickNextBtn" class="btn btn-xs" data-i18n="pickNextBtn">Pick Next Button</button>
+          </div>
+        </div>
+
+        <div id="urlPatternGroup" class="field-group hidden">
+          <span class="label" data-i18n="urlPatternLabel">URLs or {1..10} Pattern</span>
+          <textarea id="urlPatternInput" class="input mono" rows="3" placeholder="https://example.com/list?page={1..10}"></textarea>
+        </div>
+
+        <div class="two-col">
+          <label class="field-group">
+            <span class="label" data-i18n="maxPagesLabel">Max Pages / Scrolls</span>
+            <input type="number" id="maxPagesInput" class="input" min="1" max="200" value="5" />
+          </label>
+          <label class="field-group">
+            <span class="label" data-i18n="delayLabel">Delay (sec)</span>
+            <div class="inline-input">
+              <input type="number" id="delayMinInput" class="input" min="0.3" max="30" step="0.5" value="1.5" />
+              <span class="dash">–</span>
+              <input type="number" id="delayMaxInput" class="input" min="0.5" max="60" step="0.5" value="3.0" />
+            </div>
+          </label>
+        </div>
+
+        <div class="check-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rotateEnabledCheck" />
+            <span data-i18n="rotateEveryLabel">Auto-rotate proxy IP every</span>
+          </label>
+          <input type="number" id="rotateEveryInput" class="input input-mini" min="1" max="50" value="3" />
+          <span class="unit" data-i18n="pagesUnit">pages</span>
+        </div>
+
+        <div class="check-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="dedupeCheck" checked />
+            <span data-i18n="dedupeLabel">Deduplicate rows</span>
+          </label>
+        </div>
+
+        <div class="crawl-bar">
+          <button type="button" id="startCrawlBtn" class="btn btn-primary btn-grow" data-i18n="startCrawl">Start Scraping</button>
+          <button type="button" id="pauseCrawlBtn" class="btn btn-secondary hidden" data-i18n="pauseCrawl">Pause</button>
+          <button type="button" id="stopCrawlBtn" class="btn btn-danger hidden" data-i18n="stopCrawl">Stop</button>
+        </div>
+
+        <div class="progress-line">
+          <span id="crawlStatusText" class="status-pill">Ready</span>
+          <span id="crawlStatsText" class="stats-text">0 rows</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <span class="label" data-i18n="previewTitle">Extracted Data</span>
+          <button type="button" id="clearDataBtn" class="link-btn danger-link" data-i18n="clearData">Clear</button>
+        </div>
+
+        <div class="export-bar">
+          <button type="button" id="exportCsvBtn" class="btn btn-xs btn-primary" data-i18n="exportCsv">CSV</button>
+          <button type="button" id="exportJsonBtn" class="btn btn-xs btn-secondary" data-i18n="exportJson">JSON</button>
+          <button type="button" id="copyTsvBtn" class="btn btn-xs btn-secondary" data-i18n="copyTsv">Copy Sheets</button>
+          <button type="button" id="exportMdBtn" class="btn btn-xs btn-secondary" data-i18n="exportMd">Markdown</button>
+        </div>
+
+        <div id="previewWrap" class="preview-wrap">
+          <table id="previewTable" class="preview-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROXY -->
+    <section id="panel-proxy" class="panel">
+      <div class="card">
+        <div class="section-head">
+          <strong class="card-title" data-i18n="proxyCardTitle">Built-in Anti-Block Proxy</strong>
+          <button type="button" id="disconnectProxyBtn" class="link-btn danger-link hidden" data-i18n="disconnectBtn">Direct Mode</button>
+        </div>
+        <div id="activeProxyBox" class="active-proxy-box">
+          <p class="muted-hint" data-i18n="proxyDirectNote">Running on local direct IP. Multi-page scraping may trigger 429 rate limits.</p>
+        </div>
+        <div class="action-grid" style="margin-top: 10px;">
+          <button type="button" id="checkIpBtn" class="btn btn-secondary" data-i18n="checkIpBtn">Check Exit IP</button>
+          <button type="button" id="rotateIpBtn" class="btn btn-primary" data-i18n="rotateIpBtn">Rotate IP Now</button>
+        </div>
+        <div id="exitIpLine" class="exit-ip-line hidden"></div>
+      </div>
+
+      <div class="card">
+        <label class="field-group">
+          <span class="label" data-i18n="smartPasteLabel">Smart Paste Proxy (HTTP / SOCKS5)</span>
+          <textarea id="smartPasteInput" class="input mono" rows="3" data-i18n-placeholder="smartPastePlaceholder" placeholder="Paste host:port:user:pass, http://..., socks5://..., or multiple lines"></textarea>
+        </label>
+        <button type="button" id="addProxyBtn" class="btn btn-primary btn-full" data-i18n="addProxyBtn">Add &amp; Connect</button>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <span class="label" data-i18n="poolTitle">Proxy Rotation Pool</span>
+          <span id="poolCountBadge" class="count-badge">0</span>
+        </div>
+        <div id="proxyPoolList" class="list-stack"></div>
+        <p id="poolEmptyHint" class="muted-hint" data-i18n="poolEmpty">No saved proxies yet.</p>
+      </div>
+
+      <div class="promo-card">
+        <strong data-i18n="ipcrazyPromoTitle">Need Anti-Block Residential IPs?</strong>
+        <p data-i18n="ipcrazyPromoBody">IPCrazy Dynamic Residential from $1.69/GB (229+ countries) &amp; Static ISP from $2.25/7d — standard HTTP(S) &amp; SOCKS5.</p>
+        <a href="https://ipcrazy.com/dashboard/buy?utm_source=chrome_web_scraper&utm_medium=extension" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-full" data-i18n="ipcrazyPromoCta">Open IPCrazy Console</a>
+      </div>
+    </section>
+
+    <!-- TAB 3: RECIPES -->
+    <section id="panel-recipes" class="panel">
+      <div class="card">
+        <div class="section-head">
+          <span class="label" data-i18n="recipesSavedTitle">Saved Recipes</span>
+          <div class="inline-actions">
+            <button type="button" id="importRecipeBtn" class="link-btn" data-i18n="importRecipeBtn">Import JSON</button>
+            <button type="button" id="exportRecipeBtn" class="link-btn" data-i18n="exportRecipeBtn">Export JSON</button>
+          </div>
+        </div>
+        <input type="file" id="importRecipeFile" accept=".json,application/json" class="hidden" />
+        <div id="savedRecipesList" class="list-stack"></div>
+        <p id="recipesEmptyHint" class="muted-hint" data-i18n="recipesEmpty">No saved recipes yet.</p>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <span class="label" data-i18n="startersTitle">Starter Templates</span>
+        </div>
+        <div id="starterRecipesList" class="list-stack"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script type="module" src="./sidepanel.js"></script>
+</body>
+</html>
