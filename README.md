@@ -32,8 +32,16 @@
   <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest"><strong>GitHub Releases</strong></a>
   &nbsp;·&nbsp;
   <a href="https://crazyscraper.com"><strong>Docs</strong></a>
+</p>
+
+<p>
+  <strong><a href="README.md">English</a></strong>
   &nbsp;·&nbsp;
-  <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+  <a href="README.zh-CN.md">简体中文</a>
+  &nbsp;·&nbsp;
+  <a href="README.ja.md">日本語</a>
+  &nbsp;·&nbsp;
+  <a href="README.ru.md">Русский</a>
 </p>
 
 <br />
