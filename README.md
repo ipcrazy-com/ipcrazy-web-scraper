@@ -11,11 +11,11 @@
 </p>
 
 <p>
-  <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest">
-    <img src="https://img.shields.io/badge/version-v1.0.0-2563eb?style=flat-square" alt="Version v1.0.0" />
+  <a href="https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml">
+    <img src="https://img.shields.io/badge/Chrome%20Web%20Store-Install%20Free-2563eb?style=flat-square&logo=googlechrome&logoColor=white" alt="Install on Chrome Web Store" />
   </a>
-  <a href="extension/manifest.json">
-    <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4F8DFF?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome Manifest V3" />
+  <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest">
+    <img src="https://img.shields.io/badge/version-v1.0.0-4F8DFF?style=flat-square" alt="Version v1.0.0" />
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square" alt="MIT License" />
@@ -25,11 +25,13 @@
 </p>
 
 <p>
-  <a href="https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.0.zip"><strong>Download Local ZIP (v1.0.0)</strong></a>
+  <a href="https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml"><strong>Add to Chrome (Chrome Web Store)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.0.zip"><strong>Offline ZIP (v1.0.0)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest"><strong>GitHub Releases</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://crazyscraper.com"><strong>Install Guide & Docs</strong></a>
+  <a href="https://crazyscraper.com"><strong>Docs</strong></a>
   &nbsp;·&nbsp;
   <a href="README.zh-CN.md"><strong>简体中文</strong></a>
 </p>

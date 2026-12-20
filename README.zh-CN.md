@@ -11,11 +11,11 @@
 </p>
 
 <p>
-  <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest">
-    <img src="https://img.shields.io/badge/版本-v1.0.0-2563eb?style=flat-square" alt="版本 v1.0.0" />
+  <a href="https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml">
+    <img src="https://img.shields.io/badge/Chrome%20商店-免费一键安装-2563eb?style=flat-square&logo=googlechrome&logoColor=white" alt="前往 Chrome 商店免费安装" />
   </a>
-  <a href="extension/manifest.json">
-    <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4F8DFF?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome Manifest V3" />
+  <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest">
+    <img src="https://img.shields.io/badge/版本-v1.0.0-4F8DFF?style=flat-square" alt="版本 v1.0.0" />
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/开源协议-MIT-10b981?style=flat-square" alt="MIT License" />
@@ -25,11 +25,13 @@
 </p>
 
 <p>
-  <a href="https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.0.zip"><strong>本地直装下载 ZIP（v1.0.0）</strong></a>
+  <a href="https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml"><strong>前往 Chrome 商店安装</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.0.zip"><strong>离线 ZIP（v1.0.0）</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest"><strong>GitHub Releases</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://ipcrazy.com/zh/web-scraper"><strong>中文下载与教程页</strong></a>
+  <a href="https://ipcrazy.com/zh/web-scraper"><strong>中文教程页</strong></a>
   &nbsp;·&nbsp;
   <a href="README.md"><strong>English</strong></a>
 </p>
