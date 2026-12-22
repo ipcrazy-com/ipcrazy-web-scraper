@@ -227,7 +227,7 @@ Pushing a semver tag (`v1.0.1`) runs [`.github/workflows/release.yml`](.github/w
 Need clean, high-purity residential or static ISP IPs to pair with CrazyScraper?
 
 - **Dynamic Residential Proxies** (220+ countries, `$1.69/GB`, `$1` min top-up) & **Unmetered Static Native ISP Proxies** → [ipcrazy.com](https://ipcrazy.com/pricing)
-- **IPCrazy Proxy Switcher** (1-click Chrome toolbar proxy switcher) → [ipcrazy-com/ipcrazy-proxy-extension](https://github.com/ipcrazy-com/ipcrazy-proxy-extension)
+- **IPCrazy Proxy Switcher** (1-click Manifest V3 Chrome proxy switcher, auto 407 auth) → [Chrome Web Store](https://chromewebstore.google.com/detail/ipcrazy-proxy/gconplafmabijincjjiocmlkbgilenoh) · [GitHub](https://github.com/ipcrazy-com/ipcrazy-proxy-extension)
 - **IPCrazy Agent MCP & Skill** (`@ipcrazy/mcp-server` for Claude Code / Codex / Cursor) → [ipcrazy-com/ipcrazy-mcp-server](https://github.com/ipcrazy-com/ipcrazy-mcp-server)
 - **Documentation** → [docs.ipcrazy.com](https://docs.ipcrazy.com)
 

@@ -140,7 +140,7 @@ SHA-256: 226ba370fd22eab81a1ae32fdda94e5d4b59a169ad494b6426e0a2a1b341f877
 ## 搭配 IPCrazy 代理生态
 
 - **动态住宅代理**（220+ 国家地区，`$1.69/GB`，`$1` 起充）与 **不限流量原生静态 ISP** → [ipcrazy.com/zh/pricing](https://ipcrazy.com/zh/pricing)
-- **IPCrazy Proxy 代理切换插件** → [ipcrazy-com/ipcrazy-proxy-extension](https://github.com/ipcrazy-com/ipcrazy-proxy-extension)
+- **IPCrazy Proxy 代理切换插件**（Manifest V3 一键切换 + 407 自动鉴权）→ [Chrome 应用商店](https://chromewebstore.google.com/detail/ipcrazy-proxy/gconplafmabijincjjiocmlkbgilenoh) · [GitHub](https://github.com/ipcrazy-com/ipcrazy-proxy-extension)
 - **IPCrazy Agent MCP & Skill**（`@ipcrazy/mcp-server`）→ [ipcrazy-com/ipcrazy-mcp-server](https://github.com/ipcrazy-com/ipcrazy-mcp-server)
 - **产品文档** → [docs.ipcrazy.com/cn](https://docs.ipcrazy.com/cn)
 
