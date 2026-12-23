@@ -15,7 +15,7 @@
     <img src="https://img.shields.io/badge/Chrome%20Web%20Store-Install%20Free-2563eb?style=flat-square&logo=googlechrome&logoColor=white" alt="Install on Chrome Web Store" />
   </a>
   <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest">
-    <img src="https://img.shields.io/badge/version-v1.0.0-4F8DFF?style=flat-square" alt="Version v1.0.0" />
+    <img src="https://img.shields.io/badge/version-v1.0.1-4F8DFF?style=flat-square" alt="Version v1.0.1" />
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square" alt="MIT License" />
@@ -27,7 +27,7 @@
 <p>
   <a href="https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml"><strong>Add to Chrome (Chrome Web Store)</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.0.zip"><strong>Offline ZIP (v1.0.0)</strong></a>
+  <a href="https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.1.zip"><strong>Offline ZIP (v1.0.1)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest"><strong>GitHub Releases</strong></a>
   &nbsp;·&nbsp;
@@ -54,27 +54,27 @@
 
 ---
 
-## Live 30-Second Walkthrough (Real Example: Scraping a Top-50 Ranking List)
+## Live 30-Second Walkthrough (Public Product Catalog Demo)
 
-See how **CrazyScraper** extracts a real 50-row infinite-scroll leaderboard ([`autohome.com.cn/rank/1`](https://www.autohome.com.cn/rank/1)) in **5 clicks — zero code**:
+See how **CrazyScraper** extracts a 50-row public product catalog (`catalog.example.com/hardware`) in **5 clicks — zero code**:
 
 <p align="center">
-  <img src="store-assets/demo-autohome.gif" alt="CrazyScraper 5-Step Live Walkthrough on Autohome Car Sales Ranking" width="100%" />
+  <img src="store-assets/demo-catalog.gif" alt="CrazyScraper 5-Step Walkthrough on Public Product Catalog Demo" width="100%" />
 </p>
 
-1. **Open the target page & launch Side Panel**: Navigate to any public list/ranking page (e.g. `https://www.autohome.com.cn/rank/1`) and click the **CrazyScraper** icon in your Chrome toolbar.
-2. **1-Click `✦ Auto-Detect`**: CrazyScraper highlights all 50 repeating ranking cards (`Row #1`…`Row #50`) with dashed blue borders.
-3. **Point-and-Click Fields (`＋ Pick Field`)**: Click any element on the page (such as model name `星愿` and monthly sales `58527`) to add columns visually — press `Esc` anytime to cancel.
-4. **Pick Pagination & Run (`▶ Start Extraction`)**: Choose **Infinite Scroll** (or Click Next / URL Pattern), optionally enable **Proxy Rotation every N pages**, and extract all rows into the live preview table.
-5. **1-Click Export (`⬇ CSV` / `⬇ JSON` / `📋 Copy TSV`)**: Download Excel-ready UTF-8 BOM CSV (`autohome-sales-rank.csv`) with zero garbled CJK characters.
+1. **Open a public page & launch Side Panel**: Navigate to any public list, catalog, or table page (e.g. `https://catalog.example.com/hardware?page=1`) and click the **CrazyScraper** icon in your Chrome toolbar.
+2. **1-Click `✦ Auto-Detect`**: CrazyScraper highlights repeating product cards (`Row #1`…`Row #50`) with dashed blue borders.
+3. **Point-and-Click Fields (`＋ Pick Field`)**: Click elements on the page (such as product title and price) to add columns visually — press `Esc` anytime to cancel.
+4. **Pick Pagination & Run (`▶ Start Extraction`)**: Choose **Click Next** (or Infinite Scroll / URL Pattern), optionally enable **Proxy Session Rotation** for multi-region QA, and extract rows into the live preview table.
+5. **1-Click Export (`⬇ CSV` / `⬇ JSON` / `📋 Copy TSV`)**: Download Excel-ready UTF-8 BOM CSV (`catalog-sample.csv`) with clean CJK support.
 
-> **Try this exact example immediately**: Import [`store-assets/autohome-rank-recipe.json`](store-assets/autohome-rank-recipe.json) in the **Recipes** tab to reproduce the exact 50-car scrape above.
+> **Illustrative sample recipe**: [`store-assets/catalog-sample-recipe.json`](store-assets/catalog-sample-recipe.json) shows the JSON schema corresponding to the synthetic `catalog.example.com` demo above (import it in the **Recipes** tab to inspect or adapt the schema for your own public pages).
 
 ---
 
 ## Why CrazyScraper?
 
-Most free browser scrapers have **no built-in proxy manager** — every multi-page scrape hits the target site from your own office or home IP until you get throttled, or locks basic proxy routing behind expensive monthly cloud plans.
+Most lightweight local browser extractors have **no built-in proxy profile manager** — teams running localized QA or multi-region public catalog checks have to juggle separate proxy extensions or pay for cloud scraping plans.
 
 **CrazyScraper** puts a visual no-code scraper and a full Manifest V3 HTTP(S)/SOCKS5 proxy rotation engine together inside Chrome's native **Side Panel** — **100% free, zero sign-up, zero cloud lock-in, and 100% local storage**.
 
@@ -128,7 +128,7 @@ Works out of the box with **any** HTTP, HTTPS, or SOCKS5 proxy provider (or dire
 - **Auto-Rotate IP Every N Pages**:
   - **Dynamic Residential gateways**: Automatically mutates session parameters (`-session-xxxx`, `_sid_xxxx`, `session:xxxx`) every N pages for a fresh exit IP.
   - **Static proxy lists**: Automatically cycles round-robin through your imported pool.
-- **Live 1-Click Exit IP Check**: Verify your active exit IP, country, city, and latency before running multi-page jobs.
+- **Live 1-Click Exit IP Check**: Verify your active exit IP and latency before running multi-page jobs.
 
 ---
 
@@ -141,10 +141,10 @@ Works out of the box with **any** HTTP, HTTPS, or SOCKS5 proxy provider (or dire
 - **UTF-8 BOM CSV (RFC 4180)**: Opens cleanly in Microsoft Excel with zero garbled CJK or accented characters.
 - **JSON & Markdown Table**: Ready for data pipelines, LLMs, and documentation.
 - **1-Click Copy TSV**: Paste directly into Google Sheets, Excel, or Lark/Feishu Sheets.
-- **Reusable JSON Recipes**: Save, load, import, and share scraping templates locally — ships with **4 built-in starter recipes**:
+- **Reusable JSON Recipes**: Save, load, import, and share scraping templates locally — ships with **4 built-in generic starter recipes**:
   1. `Generic HTML Table`
-  2. `E-Commerce Product Grid`
-  3. `Search Results (SERP)`
+  2. `Public Product Catalog`
+  3. `Structured Articles & Feeds`
   4. `Directory & Listing Cards`
 
 <details>
@@ -176,17 +176,17 @@ Works out of the box with **any** HTTP, HTTPS, or SOCKS5 proxy provider (or dire
 
 ## 30-Second Local Install (Chrome / Edge / Brave / Arc)
 
-> Chrome Web Store listing (`iejjnppfcpbajocdddbdemfamkpeipml`) is currently **Pending Review**. While review completes, install the exact identical v1.0.0 ZIP locally in 30 seconds:
+> Chrome Web Store listing (`iejjnppfcpbajocdddbdemfamkpeipml`) is live on the Chrome Web Store, and you can also install the exact identical v1.0.1 ZIP locally in 30 seconds:
 
-1. **Download & unzip** [`ipcrazy-web-scraper-v1.0.0.zip`](https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest) (or [fast direct mirror on ipcrazy.com](https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.0.zip)) into a permanent folder on your computer.
+1. **Download & unzip** [`ipcrazy-web-scraper-v1.0.1.zip`](https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest) (or [fast direct mirror on ipcrazy.com](https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.1.zip)) into a permanent folder on your computer.
 2. Open `chrome://extensions/` in Chrome (or `edge://extensions/` in Edge / `brave://extensions/` in Brave).
 3. Toggle **Developer mode** ON (top-right corner).
 4. Click **Load unpacked** (top-left corner) and select the extracted folder containing `manifest.json`.
 5. Pin **CrazyScraper** in your toolbar and click its icon to launch the Side Panel.
 
 ```text
-File:    ipcrazy-web-scraper-v1.0.0.zip (64 KB)
-SHA-256: 226ba370fd22eab81a1ae32fdda94e5d4b59a169ad494b6426e0a2a1b341f877
+File:    ipcrazy-web-scraper-v1.0.1.zip (66.4 KB)
+SHA-256: c58ef19539f99c938c73aa6c84057de08ee8b75ad81fe5f4696944c32679818c
 ```
 
 ---
@@ -194,7 +194,7 @@ SHA-256: 226ba370fd22eab81a1ae32fdda94e5d4b59a169ad494b6426e0a2a1b341f877
 ## Privacy & Architecture
 
 - **100% Self-Contained MV3**: Zero external npm packages, zero remote scripts, zero obfuscated code.
-- **Local-Only Storage**: Extracted rows, recipes, proxy profiles, and bypass lists live strictly inside `chrome.storage.local` on your device.
+- **Local-Only Storage**: Extracted preview rows stay strictly in local Side Panel memory until cleared or the panel closes; saved recipes, proxy profiles (including configured proxy credentials), bypass lists, and your last exit-IP check result (IP, latency, and timestamp from `https://ipcrazy.com/api/v1/ip`) live locally in `chrome.storage.local` (with active auth credentials also cached in `chrome.storage.session`) on your device — extracted content is never uploaded to IPCrazy servers.
 - **On-Demand DOM Injection**: `extension/src/content/scraper-agent.js` is injected only when you explicitly click Auto-Detect, Pick Element, or Start Extraction — never statically across browsing tabs.
 - **8-Language Store Metadata**: `en`, `zh_CN`, `ja`, `ko`, `es`, `de`, `fr`, `pt_BR`.
 
@@ -205,10 +205,10 @@ SHA-256: 226ba370fd22eab81a1ae32fdda94e5d4b59a169ad494b6426e0a2a1b341f877
 Requires **Node.js 20+**. Zero third-party dependencies.
 
 ```bash
-# Run unit & manifest compliance tests (6/6 tests)
+# Run unit & manifest compliance tests (8/8 tests)
 npm test
 
-# Build deterministic Chrome Web Store ZIP (dist/ipcrazy-web-scraper-v1.0.0.zip)
+# Build deterministic Chrome Web Store ZIP (dist/ipcrazy-web-scraper-v1.0.1.zip)
 npm run build:zip
 
 # Regenerate supersampled icons from vector source
@@ -235,7 +235,7 @@ Need clean, high-purity residential or static ISP IPs to pair with CrazyScraper?
 
 ## Compliance Notice
 
-CrazyScraper is built strictly for public web data extraction and authorized QA/research. Please respect target websites' Terms of Service, rate limits, and applicable regulations. The extension never attempts to bypass CAPTCHAs or access controls; crawling pauses automatically whenever human verification is detected.
+CrazyScraper is designed strictly for public, non-personal web data extraction and authorized QA/localization research. Users are solely responsible for complying with applicable laws (including GDPR and PIPL), target website Terms of Service, `robots.txt` directives, and rate limits. Do not extract login-gated or private personal data without authorization. The extension never attempts to bypass CAPTCHAs or access controls; extraction pauses automatically whenever verification is detected. See the [IPCrazy Acceptable Use Policy](https://ipcrazy.com/docs/acceptable-use), [Terms of Service](https://ipcrazy.com/terms-of-service), and [Privacy Policy](https://ipcrazy.com/privacy-policy).
 
 ## License
 

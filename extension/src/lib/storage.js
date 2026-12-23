@@ -16,6 +16,7 @@ const DEFAULT_LOCAL = {
   bypassList: ['localhost', '127.0.0.1', '::1', '<local>'],
   savedRecipes: [],
   lastExitCheck: null,
+  complianceAccepted: false,
 };
 
 export async function getLocalState() {
@@ -30,6 +31,7 @@ export async function getLocalState() {
       : [...DEFAULT_LOCAL.bypassList],
     savedRecipes: Array.isArray(raw.savedRecipes) ? raw.savedRecipes : [],
     lastExitCheck: raw.lastExitCheck || null,
+    complianceAccepted: Boolean(raw.complianceAccepted),
   };
 }
 

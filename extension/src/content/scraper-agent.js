@@ -197,12 +197,13 @@
     if (field.attr === 'html') {
       return target.innerHTML.trim().slice(0, 2000);
     }
-    const text = (target.innerText || target.textContent || '').replace(/\s+/g, ' ').trim();
+    const rawText = (target.innerText || target.textContent || '').replace(/\s+/g, ' ').trim();
     if (field.attr === 'price') {
+      const text = rawText || String(target.getAttribute('content') || target.getAttribute('value') || '').trim();
       const m = text.match(/[$€£¥₹]?\s?\d[\d,.]*(?:\.\d{1,2})?/);
       return m ? m[0].trim() : text;
     }
-    return text;
+    return rawText;
   }
 
   function inferFieldsForRows(rows) {

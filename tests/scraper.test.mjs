@@ -173,7 +173,8 @@ test('manifest.json and all 8 _locales bundles are valid and compliant', () => {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '1.0.1');
+  assert.deepEqual(manifest.host_permissions, ['<all_urls>']);
   assert.ok(manifest.side_panel?.default_path);
   assert.ok(manifest.permissions.includes('sidePanel'));
   assert.ok(manifest.permissions.includes('proxy'));
@@ -195,4 +196,37 @@ test('manifest.json and all 8 _locales bundles are valid and compliant', () => {
     assert.ok(msgs.extDescription?.message?.length > 10);
     assert.ok(msgs.extDescription.message.length <= 132, `${loc} extDescription exceeds 132 chars (${msgs.extDescription.message.length})`);
   }
+});
+
+test('compliance guardrails: no vendor-specific selectors or circumvention copy', () => {
+  const recipeSource = JSON.stringify(STARTER_RECIPES).toLowerCase();
+  for (const banned of ['s-search-result', 'a-offscreen', 's-pagination-next', 'b_algo', 'vwic3b', 'pnnext', 'sb_pagn', 'autohome', 'dongchedi']) {
+    assert.ok(!recipeSource.includes(banned), `STARTER_RECIPES must not hardcode vendor selector: ${banned}`);
+  }
+
+  const i18nSource = fs.readFileSync(path.join(rootDir, 'extension', 'src', 'lib', 'i18n.js'), 'utf8').toLowerCase();
+  const htmlSource = fs.readFileSync(path.join(rootDir, 'extension', 'src', 'sidepanel', 'sidepanel.html'), 'utf8').toLowerCase();
+  for (const banned of ['anti-block', '防封', '429', 'burning your home ip']) {
+    assert.ok(!i18nSource.includes(banned), `i18n.js must not contain circumvention wording: ${banned}`);
+    assert.ok(!htmlSource.includes(banned), `sidepanel.html must not contain circumvention wording: ${banned}`);
+  }
+  assert.ok(htmlSource.includes('compliancebanner'), 'sidepanel.html must include compliance notice banner');
+  assert.ok(fs.existsSync(path.join(rootDir, 'LICENSE')), 'Root LICENSE file must exist');
+});
+
+test('compliance gate covers preview extraction, pickers, crawl, and exports; price selector avoids meta shadowing', () => {
+  const sidepanelSrc = fs.readFileSync(path.join(rootDir, 'extension', 'src', 'sidepanel', 'sidepanel.js'), 'utf8');
+  assert.ok(sidepanelSrc.includes('async function ensureComplianceAccepted()'), 'Missing shared ensureComplianceAccepted helper');
+  const guardCalls = (sidepanelSrc.match(/ensureComplianceAccepted\(\)/g) || []).length;
+  assert.ok(guardCalls >= 9, `Expected ensureComplianceAccepted() to guard crawl, detect, preview, highlight, pick, and 4 exports (found ${guardCalls} occurrences)`);
+
+  const catalogRecipe = STARTER_RECIPES.find((r) => r.id === 'starter_ecommerce');
+  assert.ok(catalogRecipe, 'starter_ecommerce recipe must exist');
+  const priceField = catalogRecipe.fields.find((f) => f.name === 'price');
+  assert.ok(priceField, 'starter_ecommerce must include price field');
+  assert.ok(!/(^|,\s*)\[itemprop="price"\]/.test(priceField.selector), 'Bare [itemprop="price"] can match hidden <meta> tags before visible prices');
+  assert.ok(priceField.selector.includes(':not(meta)[itemprop="price"]'), 'Expected :not(meta)[itemprop="price"] in catalog price selector');
+
+  const agentSrc = fs.readFileSync(path.join(rootDir, 'extension', 'src', 'content', 'scraper-agent.js'), 'utf8');
+  assert.ok(agentSrc.includes("target.getAttribute('content')"), 'scraper-agent.js should support content attribute fallback for price');
 });

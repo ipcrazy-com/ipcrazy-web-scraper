@@ -17,6 +17,11 @@ const $ = (id) => document.getElementById(id);
 let lang = 'en';
 let t = createTranslator('en');
 let localState = null;
+let stateRevision = 0;
+let bootReadyResolve = null;
+const bootReady = new Promise((resolve) => {
+  bootReadyResolve = resolve;
+});
 
 // Scraper working state
 let detectedCandidates = [];
@@ -245,7 +250,23 @@ async function waitWhilePaused(token) {
   }
 }
 
+async function ensureComplianceAccepted() {
+  await bootReady;
+  if (localState?.complianceAccepted) return true;
+  const banner = $('complianceBanner');
+  banner?.classList.remove('hidden');
+  banner?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+  showToast(
+    lang === 'zh'
+      ? '请先确认上方合规使用提示后再提取或导出数据'
+      : 'Please confirm the lawful-use notice above before extracting or exporting'
+  );
+  return false;
+}
+
 async function runCrawl() {
+  if (!(await ensureComplianceAccepted())) return;
+
   const recipe = buildCurrentRecipe();
   if (!recipe.fields.length) {
     showToast(lang === 'zh' ? '请先探测列表或点选至少 1 个字段' : 'Auto-detect a list or pick at least 1 field first');
@@ -307,7 +328,7 @@ async function runCrawl() {
           await waitWhilePaused(token);
           if (crawlCancelToken !== token) break;
           $('blockedBanner').classList.add('hidden');
-          i--; // retry same page after user solves verification or rotates IP
+          i--; // retry same page after user resumes manually
           continue;
         }
         if (res?.rows?.length) appendRows(res.rows);
@@ -558,7 +579,11 @@ function switchTab(tabName) {
 }
 
 async function refreshState() {
-  localState = await getLocalState();
+  const rev = ++stateRevision;
+  const nextState = await getLocalState();
+  if (rev !== stateRevision) return;
+  localState = nextState;
+  $('complianceBanner')?.classList.toggle('hidden', Boolean(localState.complianceAccepted));
   $('rotateEnabledCheck').checked = Boolean(localState.rotation?.enabled);
   $('rotateEveryInput').value = String(localState.rotation?.everyPages || 3);
   renderProxySection();
@@ -566,6 +591,21 @@ async function refreshState() {
 }
 
 // ---------- Event Listeners ----------
+
+$('acceptComplianceBtn')?.addEventListener('click', async () => {
+  const btn = $('acceptComplianceBtn');
+  if (btn) btn.disabled = true;
+  try {
+    await bootReady;
+    await setLocalFields({ complianceAccepted: true });
+    await refreshState();
+    showToast(lang === 'zh' ? '已确认合规使用规范' : 'Lawful-use notice acknowledged');
+  } catch (err) {
+    showToast(err?.message || String(err));
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+});
 
 document.querySelectorAll('.tab').forEach((btn) => {
   btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
@@ -582,6 +622,7 @@ $('langBtn').addEventListener('click', async () => {
 $('crawlModeSelect').addEventListener('change', updateModeVisibility);
 
 $('detectBtn').addEventListener('click', async () => {
+  if (!(await ensureComplianceAccepted())) return;
   try {
     const tab = await getActiveTab();
     const res = await sendToAgent(tab.id, { type: 'AGENT_DETECT_LISTS' });
@@ -592,13 +633,14 @@ $('detectBtn').addEventListener('click', async () => {
       showToast(lang === 'zh' ? '未探测到重复列表，请用「+ 点选页面元素」手动选择' : 'No repeating list found — use "+ Pick Element"');
       return;
     }
-    applyCandidate(0);
+    await applyCandidate(0);
   } catch (err) {
     showToast(err.message);
   }
 });
 
 async function applyCandidate(idx) {
+  if (!(await ensureComplianceAccepted())) return;
   const c = detectedCandidates[idx];
   if (!c) return;
   $('candidateBar').classList.remove('hidden');
@@ -625,6 +667,7 @@ $('nextCandidateBtn').addEventListener('click', () => {
 });
 
 $('highlightBtn').addEventListener('click', async () => {
+  if (!(await ensureComplianceAccepted())) return;
   try {
     const tab = await getActiveTab();
     const res = await sendToAgent(tab.id, {
@@ -638,6 +681,7 @@ $('highlightBtn').addEventListener('click', async () => {
 });
 
 async function togglePick(kind) {
+  if (!(await ensureComplianceAccepted())) return;
   try {
     const tab = await getActiveTab();
     if (pickingKind === kind) {
@@ -699,25 +743,29 @@ $('clearDataBtn').addEventListener('click', () => {
 });
 
 // Exports
-$('exportCsvBtn').addEventListener('click', () => {
+$('exportCsvBtn').addEventListener('click', async () => {
+  if (!(await ensureComplianceAccepted())) return;
   if (!extractedRows.length) return;
   const csv = toCSV(extractedRows, fields.map((f) => f.name));
   downloadFile(csv, `ipcrazy-scrape-${Date.now()}.csv`, 'text/csv;charset=utf-8');
 });
 
-$('exportJsonBtn').addEventListener('click', () => {
+$('exportJsonBtn').addEventListener('click', async () => {
+  if (!(await ensureComplianceAccepted())) return;
   if (!extractedRows.length) return;
   downloadFile(toJSON(extractedRows), `ipcrazy-scrape-${Date.now()}.json`, 'application/json');
 });
 
 $('copyTsvBtn').addEventListener('click', async () => {
+  if (!(await ensureComplianceAccepted())) return;
   if (!extractedRows.length) return;
   const tsv = toTSV(extractedRows, fields.map((f) => f.name));
   await navigator.clipboard.writeText(tsv);
   showToast(t('copiedToast'));
 });
 
-$('exportMdBtn').addEventListener('click', () => {
+$('exportMdBtn').addEventListener('click', async () => {
+  if (!(await ensureComplianceAccepted())) return;
   if (!extractedRows.length) return;
   const md = toMarkdownTable(extractedRows, fields.map((f) => f.name));
   downloadFile(md, `ipcrazy-scrape-${Date.now()}.md`, 'text/markdown;charset=utf-8');
@@ -883,9 +931,13 @@ chrome.runtime.onMessage.addListener((msg) => {
 
 // Boot
 (async () => {
-  await refreshState();
-  lang = resolveLang(localState.language);
-  applyTranslations();
-  renderFields();
-  renderPreview();
+  try {
+    await refreshState();
+    lang = resolveLang(localState?.language);
+    applyTranslations();
+    renderFields();
+    renderPreview();
+  } finally {
+    bootReadyResolve?.();
+  }
 })();

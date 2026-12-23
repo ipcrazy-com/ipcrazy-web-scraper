@@ -356,8 +356,8 @@ ${baseCss}
 <div class="canvas slide2">
   <div>
     <div class="brand-pill"><img src="${iconDataUrl}" /> Built-In Proxy Engine</div>
-    <h1>Scrape Without Burning Your <span class="accent">Home IP</span></h1>
-    <p class="lead">Built-in HTTP(S) & SOCKS5 proxy rotation pool with zero browser auth popups — automatically rotate exit IPs every N pages during multi-page scrapes.</p>
+    <h1>Multi-Region <span class="accent">Proxy Manager</span></h1>
+    <p class="lead">Built-in HTTP(S) &amp; SOCKS5 proxy pool with silent 407 authentication — configure regional exits and scheduled session rotation for localized QA and public data workflows.</p>
     <div class="bullets">
       <div class="bullet"><span class="b-icon">✓</span> Auto-rotate dynamic session tokens or cycle pools</div>
       <div class="bullet"><span class="b-icon">✓</span> Silent 407 proxy auth via webRequestAuthProvider</div>
@@ -480,11 +480,11 @@ td { padding: 13px 12px; font-size: 13.5px; border-bottom: 1px solid #f1f5f9; co
     <div class="rcp-side">
       <div class="rcp-h">Saved &amp; Starter Recipes</div>
       <div class="rcp-item active">
-        <div class="rcp-name">E-Commerce Product Grid</div>
+        <div class="rcp-name">Public Product Catalog</div>
         <div class="rcp-meta">4 fields · Click Next · Rotate / 2p</div>
       </div>
       <div class="rcp-item">
-        <div class="rcp-name">Search Results (SERP)</div>
+        <div class="rcp-name">Structured Articles &amp; Feeds</div>
         <div class="rcp-meta">3 fields · Click Next · Max 5p</div>
       </div>
       <div class="rcp-item">

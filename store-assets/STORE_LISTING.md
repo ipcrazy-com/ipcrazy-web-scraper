@@ -1,6 +1,6 @@
 # Chrome Web Store Listing & Submission Kit — IPCrazy Web Scraper
 
-Ready-to-paste copy and permission justifications for uploading `dist/ipcrazy-web-scraper-v1.0.0.zip` to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole).
+Ready-to-paste copy and permission justifications for uploading `dist/ipcrazy-web-scraper-v1.0.1.zip` (`66.4 KB`, SHA-256 `c58ef19539f99c938c73aa6c84057de08ee8b75ad81fe5f4696944c32679818c`, verified with `npm test` 8/8 passing) to the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole). See `store-assets/catalog-sample-recipe.json` for an illustrative recipe JSON schema.
 
 ---
 
@@ -22,7 +22,7 @@ Ready-to-paste copy and permission justifications for uploading `dist/ipcrazy-we
 
 Extract structured public web data from any page in seconds — directly from the Chrome Side Panel, with built-in HTTP(S)/SOCKS5 proxy management and automatic per-page IP rotation.
 
-Unlike basic local scraper extensions that share your home or office IP and require separate proxy switchers, **IPCrazy Web Scraper** combines a visual point-and-click extractor with a full Manifest V3 proxy rotation pool — 100% free, no account required, and zero cloud lock-in.
+Unlike basic local extractors that lack proxy profile controls for localized QA, **IPCrazy Web Scraper** combines a visual point-and-click extractor with a full Manifest V3 HTTP(S)/SOCKS5 proxy profile manager — 100% free, no account required, and zero cloud lock-in.
 
 ### Key Features
 
@@ -38,10 +38,10 @@ Unlike basic local scraper extensions that share your home or office IP and requ
   – Paste any proxy string (`http://user:pass@host:port#Label`, `host:port:user:pass`, `socks5://...`, or bulk lists) for instant smart parsing.
   – Automatic `407` proxy authentication handling in the background — zero repeated Chrome credential popups.
   – **Auto-rotate IP every N pages**: Automatically rotates dynamic residential session tokens (e.g. `-session-xxxx`) or cycles through your local proxy pool during multi-page scrapes.
-  – Live 1-click exit IP, country, city, and latency verification.
+  – Live 1-click exit IP and latency verification.
 • **Multi-Format Export**: Download RFC 4180 CSV (with UTF-8 BOM for clean Excel CJK support), JSON, Markdown table, or copy TSV directly into Excel and Google Sheets.
-• **Reusable JSON Recipes**: Save, load, import, and export scraping recipes — includes 4 built-in starter templates (HTML Table, E-Commerce Grid, SERP, Directory Cards).
-• **100% Local Privacy**: Extracted rows, recipes, and proxy profiles remain strictly inside `chrome.storage.local` on your device. No telemetry, no remote code, no data uploaded to external servers.
+• **Reusable JSON Recipes**: Save, load, import, and export extraction recipes — includes 4 generic starter templates (HTML Table, Public Product Catalog, Structured Articles & Feeds, Directory Cards).
+• **Lawful-Use Safeguards & 100% Local Privacy**: Includes a built-in lawful-use notice for public/authorized data only. Extracted preview rows stay strictly in local Side Panel memory until cleared or the panel closes; saved recipes, bypass lists, last exit-IP check result (from user-triggered `https://ipcrazy.com/api/v1/ip`), and proxy profiles remain strictly inside `chrome.storage.local` (with active auth credentials also cached in `chrome.storage.session`) on your device. No telemetry, no remote code, no extracted data uploaded to external servers.
 
 ---
 
@@ -57,7 +57,7 @@ Unlike basic local scraper extensions that share your home or office IP and requ
   > Required to inject the local, self-contained DOM inspection script (`src/content/scraper-agent.js`) strictly on demand when the user initiates Auto-Detect, Pick Element, or Start Extraction, and to navigate or observe tab load completion during user-initiated multi-page pagination.
 
 - **`storage` permission justification**:
-  > Required to save user-created scraping recipes, proxy profiles, bypass lists, and UI preferences locally in `chrome.storage.local`.
+  > Required to save user-created scraping recipes, proxy profiles, bypass lists, last exit-IP check result, and UI preferences locally in `chrome.storage.local`, and cache active proxy credentials in `chrome.storage.session`.
 
 - **`proxy` permission justification**:
   > Required to apply and clear `chrome.proxy.settings` (`fixed_servers` / `direct`) when the user enables or rotates a configured HTTP/HTTPS/SOCKS5 proxy inside the Proxy tab.
@@ -71,7 +71,7 @@ Unlike basic local scraper extensions that share your home or office IP and requ
 - **Remote code**: `No, I am not using remote code.` (100% self-contained ES modules packaged inside the extension ZIP.)
 
 - **Data Usage Disclosure**:
-  - Check **Authentication information** (proxy username/password stored strictly in `chrome.storage.local` on the user's device and used solely to authenticate the user's chosen proxy server).
+  - Check **Authentication information** (proxy username/password stored locally in `chrome.storage.local` and cached in `chrome.storage.session` on the user's device, used solely to authenticate the user's chosen proxy server).
   - Check **Website content** (read locally in the user's browser solely when the user triggers extraction, displayed in the Side Panel, and exported locally at the user's request — never transmitted to external servers).
   - Certify all 3 Limited Use statements.
 

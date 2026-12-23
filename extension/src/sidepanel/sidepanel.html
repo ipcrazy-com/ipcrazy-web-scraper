@@ -12,7 +12,7 @@
       <img src="../../icons/icon32.png" alt="IPCrazy" width="24" height="24" class="brand-icon" />
       <div class="brand-copy">
         <strong>IPCrazy Web Scraper</strong>
-        <span data-i18n="brandSub">No-Code Scraper + Proxy</span>
+        <span data-i18n="brandSub">No-Code Extractor + Proxy</span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -33,9 +33,18 @@
   <main class="main">
     <!-- TAB 1: EXTRACT -->
     <section id="panel-extract" class="panel active">
+      <div id="complianceBanner" class="compliance-card hidden">
+        <strong data-i18n="complianceTitle">Lawful &amp; Authorized Use Only</strong>
+        <p data-i18n="complianceBody">Use only on public, non-personal, or authorized web pages. Respect target Terms of Service, robots.txt, rate limits, and privacy laws (GDPR/PIPL). Do not extract login-gated private data without permission.</p>
+        <div class="compliance-actions">
+          <button type="button" id="acceptComplianceBtn" class="btn btn-xs btn-primary" data-i18n="complianceAcceptBtn">I Understand &amp; Agree</button>
+          <a href="https://ipcrazy.com/docs/acceptable-use" target="_blank" rel="noopener noreferrer" class="link-btn" data-i18n="footerAup">Acceptable Use</a>
+        </div>
+      </div>
+
       <div id="blockedBanner" class="banner-warn hidden">
         <strong data-i18n="blockedTitle">Verification Detected — Paused</strong>
-        <p data-i18n="blockedBody">Target page asked for human verification. Solve it manually in the tab or rotate proxy IP in the Proxy tab, then click Resume.</p>
+        <p data-i18n="blockedBody">Target page requested verification or rate limiting. Please pause and respect the site’s terms and access limits before resuming manually.</p>
       </div>
 
       <div class="card">
@@ -160,11 +169,11 @@
     <section id="panel-proxy" class="panel">
       <div class="card">
         <div class="section-head">
-          <strong class="card-title" data-i18n="proxyCardTitle">Built-in Anti-Block Proxy</strong>
+          <strong class="card-title" data-i18n="proxyCardTitle">Built-in Proxy Profile Manager</strong>
           <button type="button" id="disconnectProxyBtn" class="link-btn danger-link hidden" data-i18n="disconnectBtn">Direct Mode</button>
         </div>
         <div id="activeProxyBox" class="active-proxy-box">
-          <p class="muted-hint" data-i18n="proxyDirectNote">Running on local direct IP. Multi-page scraping may trigger 429 rate limits.</p>
+          <p class="muted-hint" data-i18n="proxyDirectNote">Running on direct connection. Configure an authorized HTTP(S) or SOCKS5 proxy for multi-region localization QA and session isolation.</p>
         </div>
         <div class="action-grid" style="margin-top: 10px;">
           <button type="button" id="checkIpBtn" class="btn btn-secondary" data-i18n="checkIpBtn">Check Exit IP</button>
@@ -191,7 +200,7 @@
       </div>
 
       <div class="promo-card">
-        <strong data-i18n="ipcrazyPromoTitle">Need Anti-Block Residential IPs?</strong>
+        <strong data-i18n="ipcrazyPromoTitle">Need Multi-Region Residential or ISP Proxies?</strong>
         <p data-i18n="ipcrazyPromoBody">IPCrazy Dynamic Residential from $1.69/GB (229+ countries) &amp; Static ISP from $2.25/7d — standard HTTP(S) &amp; SOCKS5.</p>
         <a href="https://ipcrazy.com/dashboard/buy?utm_source=chrome_web_scraper&utm_medium=extension" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-full" data-i18n="ipcrazyPromoCta">Open IPCrazy Console</a>
       </div>
@@ -220,6 +229,14 @@
       </div>
     </section>
   </main>
+
+  <footer class="panel-footer">
+    <a href="https://ipcrazy.com/docs/acceptable-use" target="_blank" rel="noopener noreferrer" data-i18n="footerAup">Acceptable Use</a>
+    <span>·</span>
+    <a href="https://ipcrazy.com/privacy-policy" target="_blank" rel="noopener noreferrer" data-i18n="footerPrivacy">Privacy Policy</a>
+    <span>·</span>
+    <a href="https://ipcrazy.com/terms-of-service" target="_blank" rel="noopener noreferrer" data-i18n="footerTerms">Terms</a>
+  </footer>
 
   <div id="toast" class="toast hidden" role="status"></div>
   <script type="module" src="./sidepanel.js"></script>

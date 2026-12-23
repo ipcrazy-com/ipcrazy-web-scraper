@@ -15,7 +15,7 @@
     <img src="https://img.shields.io/badge/Chrome%20Web%20Store-%D0%A3%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE-2563eb?style=flat-square&logo=googlechrome&logoColor=white" alt="Установить бесплатно из Chrome Web Store" />
   </a>
   <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest">
-    <img src="https://img.shields.io/badge/version-v1.0.0-4F8DFF?style=flat-square" alt="Версия v1.0.0" />
+    <img src="https://img.shields.io/badge/version-v1.0.1-4F8DFF?style=flat-square" alt="Версия v1.0.1" />
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square" alt="Лицензия MIT" />
@@ -27,7 +27,7 @@
 <p>
   <a href="https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml"><strong>Установить в Chrome (Chrome Web Store)</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.0.zip"><strong>Офлайн ZIP (v1.0.0)</strong></a>
+  <a href="https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.1.zip"><strong>Офлайн ZIP (v1.0.1)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest"><strong>GitHub Releases</strong></a>
   &nbsp;·&nbsp;
@@ -54,27 +54,27 @@
 
 ---
 
-## Демонстрация за 30 секунд (реальный пример: сбор рейтинга Топ-50)
+## Демонстрация за 30 секунд (демо-пример: публичный каталог товаров)
 
-Посмотрите, как **CrazyScraper** извлекает реальный список из 50 строк с бесконечной прокруткой ([`autohome.com.cn/rank/1`](https://www.autohome.com.cn/rank/1)) за **5 кликов — без единой строчки кода**:
+Посмотрите, как **CrazyScraper** извлекает публичный демо-каталог из 50 строк (`catalog.example.com/hardware`) за **5 кликов — без единой строчки кода**:
 
 <p align="center">
-  <img src="store-assets/demo-autohome.gif" alt="5-шаговая демонстрация CrazyScraper на рейтинге продаж автомобилей Autohome" width="100%" />
+  <img src="store-assets/demo-catalog.gif" alt="5-шаговая демонстрация CrazyScraper на публичном демо-каталоге товаров" width="100%" />
 </p>
 
-1. **Откройте целевую страницу и боковую панель**: перейдите на любую публичную страницу со списком или рейтингом (например, `https://www.autohome.com.cn/rank/1`) и нажмите значок **CrazyScraper** на панели инструментов Chrome.
-2. **Нажмите `✦ Auto-Detect` в 1 клик**: CrazyScraper автоматически подсветит все 50 повторяющихся карточек рейтинга (`Row #1`…`Row #50`) синей пунктирной рамкой.
-3. **Выберите нужные поля кликом (`＋ Pick Field`)**: просто кликните по любому элементу на странице (например, название модели `星愿` и объём продаж за месяц `58527`), чтобы визуально добавить столбцы — нажать `Esc` для отмены можно в любой момент.
-4. **Выберите режим пагинации и запустите (`▶ Start Extraction`)**: выберите **Infinite Scroll** (либо «Клик по кнопке Далее» / «Шаблон URL»), при необходимости включите **ротацию прокси каждые N страниц** и соберите все строки в таблицу предпросмотра.
-5. **Экспортируйте в 1 клик (`⬇ CSV` / `⬇ JSON` / `📋 Copy TSV`)**: скачайте готовый для Excel файл UTF-8 BOM CSV (`autohome-sales-rank.csv`) без проблем с кодировкой для кириллицы и CJK.
+1. **Откройте публичную страницу и боковую панель**: перейдите на любую публичную страницу со списком или таблицей (например, `https://catalog.example.com/hardware?page=1`) и нажмите значок **CrazyScraper** на панели инструментов Chrome.
+2. **Нажмите `✦ Auto-Detect` в 1 клик**: CrazyScraper автоматически подсветит повторяющиеся карточки каталога (`Row #1`…`Row #50`) синей пунктирной рамкой.
+3. **Выберите нужные поля кликом (`＋ Pick Field`)**: просто кликните по любому элементу на странице (например, название товара и цена), чтобы визуально добавить столбцы — нажать `Esc` для отмены можно в любой момент.
+4. **Выберите режим пагинации и запустите (`▶ Start Extraction`)**: выберите **Click Next** (либо Infinite Scroll / Шаблон URL), при необходимости включите **ротацию сессий прокси** для мультирегионального QA и соберите строки в таблицу предпросмотра.
+5. **Экспортируйте в 1 клик (`⬇ CSV` / `⬇ JSON` / `📋 Copy TSV`)**: скачайте готовый для Excel файл UTF-8 BOM CSV (`catalog-sample.csv`) без проблем с кодировкой для кириллицы и CJK.
 
-> **Попробуйте этот пример прямо сейчас**: импортируйте готовый шаблон [`store-assets/autohome-rank-recipe.json`](store-assets/autohome-rank-recipe.json) во вкладке **Recipes**, чтобы воспроизвести сбор всех 50 позиций за секунду.
+> **Демонстрационный шаблон JSON**: [`store-assets/catalog-sample-recipe.json`](store-assets/catalog-sample-recipe.json) показывает структуру рецепта для синтетического демо `catalog.example.com` (импортируйте его во вкладке **Recipes**, чтобы изучить схему и адаптировать под ваши публичные страницы).
 
 ---
 
 ## Почему CrazyScraper?
 
-У большинства бесплатных браузерных скраперов **нет встроенного менеджера прокси** — при многостраничном сборе все запросы идут с вашего домашнего или офисного IP-адреса вплоть до ограничения скорости, а поддержка прокси обычно закрыта дорогими облачными подписками.
+У большинства лёгких локальных браузерных экстракторов **нет встроенного менеджера профилей прокси** — командам, выполняющим локализованный QA и проверку публичных каталогов в разных регионах, приходится совмещать отдельные прокси-расширения или оплачивать облачные тарифы.
 
 **CrazyScraper** объединяет визуальный no-code скрапер и полноценный движок ротации HTTP(S)/SOCKS5-прокси на базе Manifest V3 прямо в нативной **боковой панели Chrome (Side Panel)** — **100% бесплатно, без регистрации, без облачной привязки и со 100% локальным хранением данных**.
 
@@ -141,10 +141,10 @@
 - **UTF-8 BOM CSV (RFC 4180)**: корректно открывается в Microsoft Excel без искажения кириллицы, CJK и диакритических символов.
 - **JSON и Markdown-таблица**: сразу готовы для пайплайнов данных, LLM и технической документации.
 - **Копирование TSV в 1 клик**: вставляйте напрямую в Google Таблицы, Excel или Lark/Feishu Sheets.
-- **Переиспользуемые JSON-рецепты**: сохраняйте, загружайте, импортируйте и делитесь шаблонами сбора локально — в комплекте уже идут **4 готовых стартовых рецепта**:
+- **Переиспользуемые JSON-рецепты**: сохраняйте, загружайте, импортируйте и делитесь шаблонами сбора локально — в комплекте уже идут **4 универсальных стартовых рецепта**:
   1. `Generic HTML Table` (Универсальная HTML-таблица)
-  2. `E-Commerce Product Grid` (Витрина товаров интернет-магазина)
-  3. `Search Results (SERP)` (Результаты поисковой выдачи)
+  2. `Public Product Catalog` (Публичный каталог товаров)
+  3. `Structured Articles & Feeds` (Статьи и ленты материалов)
   4. `Directory & Listing Cards` (Каталоги и карточки объявлений)
 
 <details>
@@ -176,17 +176,17 @@
 
 ## Локальная установка за 30 секунд (Chrome / Edge / Brave / Arc)
 
-> Публикация в [Chrome Web Store](https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml) (ID расширения: `iejjnppfcpbajocdddbdemfamkpeipml`) сейчас находится **на проверке**. Пока идёт модерация, вы можете за 30 секунд установить точно такой же офлайн-архив v1.0.0 локально:
+> Расширение опубликовано в [Chrome Web Store](https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml) (ID: `iejjnppfcpbajocdddbdemfamkpeipml`), а также доступно как полностью идентичный офлайн-архив v1.0.1 для локальной установки за 30 секунд:
 
-1. **Скачайте и распакуйте** [`ipcrazy-web-scraper-v1.0.0.zip`](https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest) (или через [прямое зеркало на ipcrazy.com](https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.0.zip)) в постоянную папку на компьютере.
+1. **Скачайте и распакуйте** [`ipcrazy-web-scraper-v1.0.1.zip`](https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest) (или через [прямое зеркало на ipcrazy.com](https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.1.zip)) в постоянную папку на компьютере.
 2. Откройте `chrome://extensions/` в Chrome (или `edge://extensions/` в Edge / `brave://extensions/` в Brave).
 3. Включите **Режим разработчика (Developer mode)** в правом верхнем углу.
 4. Нажмите **Загрузить распакованное расширение (Load unpacked)** в левом верхнем углу и выберите папку с файлом `manifest.json`.
 5. Закрепите **CrazyScraper** на панели инструментов и нажмите на его значок, чтобы открыть боковую панель.
 
 ```text
-Файл:    ipcrazy-web-scraper-v1.0.0.zip (64 KB)
-SHA-256: 226ba370fd22eab81a1ae32fdda94e5d4b59a169ad494b6426e0a2a1b341f877
+Файл:    ipcrazy-web-scraper-v1.0.1.zip (66.4 KB)
+SHA-256: c58ef19539f99c938c73aa6c84057de08ee8b75ad81fe5f4696944c32679818c
 ```
 
 ---
@@ -194,7 +194,7 @@ SHA-256: 226ba370fd22eab81a1ae32fdda94e5d4b59a169ad494b6426e0a2a1b341f877
 ## Приватность и архитектура
 
 - **100% автономный Manifest V3**: ноль внешних npm-пакетов, ноль удалённых скриптов, ноль обфусцированного кода.
-- **Только локальное хранилище**: собранные строки, рецепты, профили прокси и списки исключений хранятся строго в `chrome.storage.local` на вашем устройстве.
+- **Только локальное хранилище**: строки предпросмотра хранятся исключительно в оперативной памяти боковой панели до очистки или закрытия панели; сохранённые рецепты, профили прокси (включая учётные данные), списки исключений и результат последней проверки выходного IP (IP, задержка и метка времени от `https://ipcrazy.com/api/v1/ip`) хранятся локально в `chrome.storage.local` (активные учётные данные также кэшируются в `chrome.storage.session`) — извлечённый контент никогда не отправляется на серверы IPCrazy.
 - **Инъекция DOM по требованию**: скрипт `extension/src/content/scraper-agent.js` внедряется только когда вы явно нажимаете Auto-Detect, Pick Element или Start Extraction — и никогда не работает в фоне на остальных вкладках.
 - **Локализация на 8 языках**: `en`, `zh_CN`, `ja`, `ko`, `es`, `de`, `fr`, `pt_BR`.
 
@@ -212,7 +212,7 @@ SHA-256: 226ba370fd22eab81a1ae32fdda94e5d4b59a169ad494b6426e0a2a1b341f877
 О. CrazyScraper автоматически ставит обход на паузу, чтобы вы могли пройти проверку вручную. Расширение принципиально не обходит CAPTCHA и средства контроля доступа.
 
 **В. Отправляются ли собранные данные или учётные данные прокси на внешние серверы?**  
-О. Нет. В расширении отсутствует телеметрия и облачная синхронизация — все данные и настройки прокси хранятся исключительно локально в `chrome.storage.local`.
+О. Нет. Собранные строки остаются только в локальной памяти боковой панели до очистки или закрытия, а рецепты, профили прокси и результат последней проверки выходного IP (по вашему клику к `https://ipcrazy.com/api/v1/ip`) хранятся локально в `chrome.storage.local` (активный кэш авторизации — в `chrome.storage.session`).
 
 ---
 
@@ -221,10 +221,10 @@ SHA-256: 226ba370fd22eab81a1ae32fdda94e5d4b59a169ad494b6426e0a2a1b341f877
 Требуется **Node.js 20+**. Сторонние зависимости отсутствуют.
 
 ```bash
-# Запуск модульных тестов и проверки манифеста (6/6 тестов)
+# Запуск модульных тестов и проверки манифеста (8/8 тестов)
 npm test
 
-# Сборка детерминированного ZIP для Chrome Web Store (dist/ipcrazy-web-scraper-v1.0.0.zip)
+# Сборка детерминированного ZIP для Chrome Web Store (dist/ipcrazy-web-scraper-v1.0.1.zip)
 npm run build:zip
 
 # Перегенерация иконок из векторного исходника
@@ -244,7 +244,7 @@ npm run render:assets
 
 - **Динамические резидентные прокси** (220+ стран, `$1.69/ГБ`, пополнение от `$1`) и **безлимитные нативные статические ISP-прокси** → [ipcrazy.com](https://ipcrazy.com/pricing)
 - **Официальный сайт CrazyScraper** → [crazyscraper.com](https://crazyscraper.com)
-- **IPCrazy Proxy Switcher** (переключатель прокси в 1 клик для Chrome) → [ipcrazy-com/ipcrazy-proxy-extension](https://github.com/ipcrazy-com/ipcrazy-proxy-extension)
+- **IPCrazy Proxy Switcher** (переключатель прокси в 1 клик для Chrome) → [Chrome Web Store](https://chromewebstore.google.com/detail/ipcrazy-proxy/gconplafmabijincjjiocmlkbgilenoh) · [GitHub](https://github.com/ipcrazy-com/ipcrazy-proxy-extension)
 - **IPCrazy Agent MCP & Skill** (`@ipcrazy/mcp-server` для Claude Code / Codex / Cursor) → [ipcrazy-com/ipcrazy-mcp-server](https://github.com/ipcrazy-com/ipcrazy-mcp-server)
 - **Документация** → [docs.ipcrazy.com](https://docs.ipcrazy.com)
 - **Официальный X (Twitter)** → [@IPCrazy_com](https://x.com/IPCrazy_com)
@@ -253,7 +253,7 @@ npm run render:assets
 
 ## Уведомление о соблюдении правил
 
-CrazyScraper создан исключительно для сбора общедоступных веб-данных и авторизованного QA/исследования. Пожалуйста, соблюдайте условия использования целевых сайтов, ограничения частоты запросов и применимое законодательство. Расширение никогда не пытается обходить CAPTCHA или механизмы контроля доступа; при обнаружении проверки на человека сбор автоматически приостанавливается.
+CrazyScraper создан исключительно для сбора общедоступных неперсональных веб-данных и авторизованного QA/исследования локализации. Пользователи самостоятельно несут ответственность за соблюдение применимого законодательства (включая GDPR и PIPL), условий использования целевых сайтов, правил `robots.txt` и ограничений частоты запросов. Не извлекайте закрытые или персональные данные без разрешения. Расширение никогда не пытается обходить CAPTCHA или механизмы контроля доступа; при обнаружении проверки на человека сбор автоматически приостанавливается. Подробнее: [Политика допустимого использования (AUP)](https://ipcrazy.com/docs/acceptable-use), [Условия использования](https://ipcrazy.com/terms-of-service) и [Политика конфиденциальности](https://ipcrazy.com/privacy-policy).
 
 ## Лицензия
 

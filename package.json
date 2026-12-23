@@ -1,6 +1,6 @@
 {
   "name": "ipcrazy-web-scraper",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "IPCrazy Web Scraper — Free Manifest V3 Chrome Side Panel web scraper with auto list detection, point-and-click selectors, pagination, CSV/JSON export, and built-in HTTP(S)/SOCKS5 proxy rotation.",

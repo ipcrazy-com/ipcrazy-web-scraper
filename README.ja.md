@@ -15,7 +15,7 @@
     <img src="https://img.shields.io/badge/Chrome%20Web%20Store-%E7%84%A1%E6%96%99%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB-2563eb?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome ウェブストアから無料インストール" />
   </a>
   <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest">
-    <img src="https://img.shields.io/badge/version-v1.0.0-4F8DFF?style=flat-square" alt="バージョン v1.0.0" />
+    <img src="https://img.shields.io/badge/version-v1.0.1-4F8DFF?style=flat-square" alt="バージョン v1.0.1" />
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square" alt="MIT ライセンス" />
@@ -27,7 +27,7 @@
 <p>
   <a href="https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml"><strong>Chrome に追加（Chrome ウェブストア）</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.0.zip"><strong>オフライン ZIP（v1.0.0）</strong></a>
+  <a href="https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.1.zip"><strong>オフライン ZIP（v1.0.1）</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest"><strong>GitHub Releases</strong></a>
   &nbsp;·&nbsp;
@@ -54,27 +54,27 @@
 
 ---
 
-## 30秒ライブデモ（実例：トップ50ランキングをノーコードで一括抽出）
+## 30秒ライブデモ（サンプル：公開商品カタログをノーコードで一括抽出）
 
-無限スクロール対応の自動車販売ランキングページ（[`autohome.com.cn/rank/1`](https://www.autohome.com.cn/rank/1)）から50件のデータを**わずか5クリック・コード不要**で抽出する流れをご覧ください。
+公開サンプル商品カタログ（`catalog.example.com/hardware`）から50件のデータを**わずか5クリック・コード不要**で抽出する流れをご覧ください。
 
 <p align="center">
-  <img src="store-assets/demo-autohome.gif" alt="CrazyScraper 5ステップ操作デモ（自動車販売ランキング抽出）" width="100%" />
+  <img src="store-assets/demo-catalog.gif" alt="CrazyScraper 5ステップ操作デモ（公開商品カタログ抽出）" width="100%" />
 </p>
 
-1. **対象ページを開いてサイドパネルを起動**：公開されている一覧・ランキングページ（例：`https://www.autohome.com.cn/rank/1`）を開き、Chrome ツールバーの **CrazyScraper** アイコンをクリックします。
+1. **公開ページを開いてサイドパネルを起動**：公開されている一覧・テーブルページ（例：`https://catalog.example.com/hardware?page=1`）を開き、Chrome ツールバーの **CrazyScraper** アイコンをクリックします。
 2. **ワンクリック「`✦ Auto-Detect`」**：50件の繰り返しカード（`Row #1`〜`Row #50`）を自動認識し、青い破線枠でハイライト表示します。
-3. **ポイント＆クリックで項目選択（「`＋ Pick Field`」）**：ページ上の任意の要素（車種名「星愿」や月間販売台数「58527」など）をクリックするだけで列を追加できます（`Esc` キーでいつでもキャンセル可能）。
-4. **ページネーションを選んで実行（「`▶ Start Extraction`」）**：**Infinite Scroll**（または「次へボタン」「URL パターン」）を選び、必要に応じて **N ページごとのプロキシ自動切り替え** を有効にして実行します。
-5. **ワンクリックでエクスポート（「`⬇ CSV`」/「`⬇ JSON`」/「`📋 Copy TSV`」）**：日本語や中国語も Excel で文字化けしない UTF-8 BOM 付き CSV（`autohome-sales-rank.csv`）を即座にダウンロードできます。
+3. **ポイント＆クリックで項目選択（「`＋ Pick Field`」）**：ページ上の任意の要素（商品名や価格など）をクリックするだけで列を追加できます（`Esc` キーでいつでもキャンセル可能）。
+4. **ページネーションを選んで実行（「`▶ Start Extraction`」）**：**Click Next**（または Infinite Scroll / URL パターン）を選び、必要に応じて多地域 QA 向けに **プロキシセッション切替** を有効にして実行します。
+5. **ワンクリックでエクスポート（「`⬇ CSV`」/「`⬇ JSON`」/「`📋 Copy TSV`」）**：日本語や中国語も Excel で文字化けしない UTF-8 BOM 付き CSV（`catalog-sample.csv`）を即座にダウンロードできます。
 
-> **この実例を今すぐ試す**：**Recipes** タブから [`store-assets/autohome-rank-recipe.json`](store-assets/autohome-rank-recipe.json) をインポートするだけで、上記の50件抽出をそのまま再現できます。
+> **サンプルレシピ構造**：[`store-assets/catalog-sample-recipe.json`](store-assets/catalog-sample-recipe.json) は上記の合成デモ（`catalog.example.com`）に対応する JSON スキーマ例です。**Recipes** タブからインポートして形式を確認し、対象公開ページに合わせて調整できます。
 
 ---
 
 ## なぜ CrazyScraper なのか？
 
-一般的な無料ブラウザスクレイパーには**プロキシ管理機能が内蔵されていません**。複数ページを収集すると自宅やオフィスの IP から連続リクエストが飛んでレート制限にかかりやすく、プロキシを使おうとすると高額な月額クラウドプランへの加入を求められます。
+一般的な軽量ローカルスクレイパーには**プロキシプロファイル管理機能が内蔵されていません**。多地域ローカライズ QA や公開カタログ確認を行うチームは、別のプロキシ拡張機能を併用したり有料クラウドプランを契約したりする必要があります。
 
 **CrazyScraper** は、ノーコードのビジュアルスクレイパーと Manifest V3 準拠の HTTP(S)/SOCKS5 プロキシ自動ローテーションエンジンを Chrome ネイティブの **Side Panel（サイドパネル）** に統合しました。**完全無料・アカウント登録不要・クラウド縛りなし・100% ローカル保存**で利用できます。
 
@@ -141,10 +141,10 @@
 - **UTF-8 BOM 付き CSV（RFC 4180）**：Microsoft Excel でダブルクリックしても日本語・中国語・韓国語が文字化けしません。
 - **JSON ＆ Markdown テーブル**：データパイプライン、LLM 入力、ドキュメント作成にそのまま活用できます。
 - **ワンクリック TSV コピー**：Google スプレッドシート、Excel、Lark / 飛書シートへ即座に貼り付け可能。
-- **再利用可能な JSON レシピ**：抽出ルールをローカルに保存・読み込み・インポート・共有できます。初期状態で **4つのスターターレシピ** を同梱：
+- **再利用可能な JSON レシピ**：抽出ルールをローカルに保存・読み込み・インポート・共有できます。初期状態で **4つの汎用スターターレシピ** を同梱：
   1. `Generic HTML Table`（汎用 HTML テーブル）
-  2. `E-Commerce Product Grid`（EC 商品一覧グリッド）
-  3. `Search Results (SERP)`（検索結果一覧）
+  2. `Public Product Catalog`（公開商品カタログ）
+  3. `Structured Articles & Feeds`（記事・フィード一覧）
   4. `Directory & Listing Cards`（ディレクトリ・カード一覧）
 
 <details>
@@ -176,17 +176,17 @@
 
 ## 30秒ローカルインストール手順（Chrome / Edge / Brave / Arc）
 
-> [Chrome ウェブストア](https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml)（拡張機能 ID：`iejjnppfcpbajocdddbdemfamkpeipml`）は現在 **審査中** です。公開完了までの間、提出版と完全に同一の v1.0.0 オフライン ZIP を30秒でローカル導入できます。
+> [Chrome ウェブストア](https://chromewebstore.google.com/detail/ipcrazy-web-scraper-%E2%80%94-no/iejjnppfcpbajocdddbdemfamkpeipml)（拡張機能 ID：`iejjnppfcpbajocdddbdemfamkpeipml`）で公開中のほか、同一ソースからビルドされた v1.0.1 オフライン ZIP を30秒でローカル導入できます。
 
-1. [`ipcrazy-web-scraper-v1.0.0.zip`](https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest)（または [ipcrazy.com 高速ミラー](https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.0.zip)）をダウンロードし、PC 上の任意のフォルダに展開します。
+1. [`ipcrazy-web-scraper-v1.0.1.zip`](https://github.com/ipcrazy-com/ipcrazy-web-scraper/releases/latest)（または [ipcrazy.com 高速ミラー](https://ipcrazy.com/downloads/ipcrazy-web-scraper-v1.0.1.zip)）をダウンロードし、PC 上の任意のフォルダに展開します。
 2. Chrome のアドレスバーで `chrome://extensions/` を開きます（Edge は `edge://extensions/`、Brave は `brave://extensions/`）。
 3. 右上の **デベロッパーモード（Developer mode）** をオンにします。
 4. 左上の **パッケージ化されていない拡張機能を読み込む（Load unpacked）** をクリックし、`manifest.json` が入っている展開済みフォルダを選択します。
 5. ツールバーに **CrazyScraper** をピン留めし、アイコンをクリックしてサイドパネルを起動します。
 
 ```text
-ファイル: ipcrazy-web-scraper-v1.0.0.zip (64 KB)
-SHA-256:  226ba370fd22eab81a1ae32fdda94e5d4b59a169ad494b6426e0a2a1b341f877
+ファイル: ipcrazy-web-scraper-v1.0.1.zip (66.4 KB)
+SHA-256:  c58ef19539f99c938c73aa6c84057de08ee8b75ad81fe5f4696944c32679818c
 ```
 
 ---
@@ -194,7 +194,7 @@ SHA-256:  226ba370fd22eab81a1ae32fdda94e5d4b59a169ad494b6426e0a2a1b341f877
 ## プライバシーとアーキテクチャ
 
 - **完全自己完結型 MV3**：外部 npm パッケージゼロ、リモートスクリプトゼロ、難読化コードゼロ。
-- **100% ローカル保存**：抽出したデータ、レシピ、プロキシ設定、バイパスリストはすべて端末内の `chrome.storage.local` のみに保存されます。
+- **100% ローカル保存**：抽出プレビュー行はクリアまたはサイドパネルを閉じるまで端末のローカルメモリ上のみに保持されます。保存レシピ、プロキシ設定（認証情報を含む）、バイパスリスト、直近の出口 IP チェック結果（`https://ipcrazy.com/api/v1/ip` の IP・レイテンシ・時刻）は端末内の `chrome.storage.local`（有効なプロキシ認証情報は `chrome.storage.session` にもキャッシュ）に保存され、抽出したページデータがサーバーへ送信されることはありません。
 - **オンデマンド DOM インジェクション**：`extension/src/content/scraper-agent.js` はユーザーが Auto-Detect・要素選択・抽出開始をクリックしたときにのみ注入され、通常閲覧中のタブには一切干渉しません。
 - **8言語ストアメタデータ対応**：`en`、`zh_CN`、`ja`、`ko`、`es`、`de`、`fr`、`pt_BR`。
 
@@ -212,7 +212,7 @@ A. もちろんです。標準的な HTTP / HTTPS / SOCKS5 プロキシであれ
 A. CrazyScraper は人間確認を検出すると自動的にクロールを一時停止します。CAPTCHA やアクセス制御の回避機能は備えておらず、ユーザーが確認を完了した後に手動で再開する設計です。
 
 **Q. 抽出したデータやプロキシの認証情報が外部サーバーに送信されることはありますか？**  
-A. いいえ。テレメトリやクラウド同期は一切なく、すべての抽出データ・レシピ・プロキシ情報はブラウザの `chrome.storage.local` 内にのみ保持されます。
+A. いいえ。抽出データやプロキシ認証情報が外部サーバーへ送信されることはありません。抽出プレビュー行はサイドパネルのメモリ内のみに保持され、レシピ・プロキシ設定・直近の出口 IP 確認結果（任意クリック時のみ `https://ipcrazy.com/api/v1/ip` へ問い合わせ）は端末内の `chrome.storage.local`（有効認証キャッシュは `chrome.storage.session`）にローカル保存されます。
 
 ---
 
@@ -221,10 +221,10 @@ A. いいえ。テレメトリやクラウド同期は一切なく、すべて�
 **Node.js 20+** が必要です（サードパーティ依存なし）。
 
 ```bash
-# ユニットテストおよびマニフェスト準拠テストを実行（6/6 テスト）
+# ユニットテストおよびマニフェスト準拠テストを実行（8/8 テスト）
 npm test
 
-# Chrome ウェブストア提出用の再現可能な ZIP をビルド（dist/ipcrazy-web-scraper-v1.0.0.zip）
+# Chrome ウェブストア提出用の再現可能な ZIP をビルド（dist/ipcrazy-web-scraper-v1.0.1.zip）
 npm run build:zip
 
 # ベクターソースから高解像度アイコンを再生成
@@ -244,7 +244,7 @@ CrazyScraper と組み合わせて使えるクリーンで高品質なレジデ�
 
 - **動的レジデンシャルプロキシ**（220以上の国と地域、`$1.69/GB`、最低チャージ `$1`）＆ **データ量無制限・ネイティブ静的 ISP プロキシ** → [ipcrazy.com](https://ipcrazy.com/pricing)
 - **CrazyScraper 公式サイト** → [crazyscraper.com](https://crazyscraper.com)
-- **IPCrazy Proxy Switcher**（ワンクリック Chrome プロキシ切替拡張機能）→ [ipcrazy-com/ipcrazy-proxy-extension](https://github.com/ipcrazy-com/ipcrazy-proxy-extension)
+- **IPCrazy Proxy Switcher**（ワンクリック Chrome プロキシ切替拡張機能）→ [Chrome ウェブストア](https://chromewebstore.google.com/detail/ipcrazy-proxy/gconplafmabijincjjiocmlkbgilenoh) · [GitHub](https://github.com/ipcrazy-com/ipcrazy-proxy-extension)
 - **IPCrazy Agent MCP & Skill**（Claude Code / Codex / Cursor 向け `@ipcrazy/mcp-server`）→ [ipcrazy-com/ipcrazy-mcp-server](https://github.com/ipcrazy-com/ipcrazy-mcp-server)
 - **製品ドキュメント** → [docs.ipcrazy.com](https://docs.ipcrazy.com)
 - **公式 X（Twitter）** → [@IPCrazy_com](https://x.com/IPCrazy_com)
@@ -253,7 +253,7 @@ CrazyScraper と組み合わせて使えるクリーンで高品質なレジデ�
 
 ## コンプライアンスに関する注意事項
 
-CrazyScraper は、公開 Web データの収集および正当な権限に基づく QA・リサーチ用途のみを目的として設計されています。対象ウェブサイトの利用規約、レート制限、および関連法令を遵守してご利用ください。本拡張機能は CAPTCHA やアクセス制御を回避する機能を持たず、人間確認を検出した際は自動的にクロールを一時停止します。
+CrazyScraper は、公開・非個人 Web データの収集および正当な権限に基づく QA・ローカライズ検証用途のみを目的として設計されています。対象ウェブサイトの利用規約、`robots.txt`、レート制限、および適用法令（GDPR や個人情報保護法など）を遵守してご利用ください。権限なくログイン必須データや個人情報を収集しないでください。本拡張機能は CAPTCHA やアクセス制御を回避する機能を持たず、人間確認を検出した際は自動的にクロールを一時停止します。詳細は [IPCrazy 利用規定（AUP）](https://ipcrazy.com/ja/docs/acceptable-use)、[利用規約](https://ipcrazy.com/ja/terms-of-service)、[プライバシーポリシー](https://ipcrazy.com/ja/privacy-policy) をご確認ください。
 
 ## ライセンス
 
